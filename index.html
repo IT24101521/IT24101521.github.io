@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oshini Bandara</title>
+<meta name="claude:search" content="A professional personal portfolio website for a software engineering undergraduate, with separate Home, About, Projects and Contact pages and a Download CV button. Clean white layout with navy text, an indigo-to-blue gradient accent, pill tags, a rounded portrait card, education and experience timelines, and project cards. Similar to a developer resume or GitHub Pages portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0b1120);--alt:light-dark(#f8fafc,#0f172a);--card:light-dark(#ffffff,#111a2e);--ink:light-dark(#0f172a,#f1f5f9);--mute:light-dark(#475569,#a3b0c2);--faint:light-dark(#94a3b8,#64748b);--line:light-dark(#e2e8f0,#1e293b);--ind:light-dark(#4f46e5,#818cf8);--sky:light-dark(#0ea5e9,#38bdf8);--tint:light-dark(#eef2ff,#1e1b4b);--grad:linear-gradient(90deg,var(--ind),var(--sky))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 Inter,sans-serif;letter-spacing:.01em;color:var(--ind);background:var(--tint);border:1px solid color-mix(in srgb,var(--ind) 25%,transparent);padding:9px 14px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.head{text-align:center;max-width:680px;margin:0 auto 56px}
+.head h2{font-size:clamp(32px,4.6vw,46px);line-height:1.1;margin:16px 0 12px;letter-spacing:-.02em}
+.head p{color:var(--mute);margin:0;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px;transition:border-color .25s,box-shadow .25s,transform .25s}
+.card:hover{border-color:color-mix(in srgb,var(--ind) 40%,var(--line));box-shadow:0 16px 40px -18px rgba(79,70,229,.3)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink);background:var(--card)}
+.tag i{color:var(--ind);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:10px;font-weight:600;font-size:16px;border:1px solid var(--line);transition:.25s}
+.btn.dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(15,23,42,.45)}
+.ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);transition:.25s;background:var(--card)}
+.ico:hover,.ico:focus-visible{color:var(--ind);border-color:var(--ind)}
+:focus-visible{outline:2px solid var(--ind);outline-offset:3px}
+.page{display:none;min-height:calc(100vh - 76px - 260px)}
+.page.show{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.sc{border-color:var(--line);box-shadow:0 4px 20px -12px rgba(15,23,42,.2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
+.logo i{color:var(--ind)}
+nav{display:flex;gap:34px}
+nav a{font-weight:500;color:var(--mute);transition:color .2s}
+nav a:hover,nav a.on{color:var(--ind)}
+#menu{display:none;background:none;border:0;color:var(--ink);font-size:22px;width:44px;height:44px;cursor:pointer}
+@media(max-width:720px){#menu{display:block}nav{position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}nav.open{display:flex}nav a{padding:14px 24px}}
+</style>
+<header id="hdr">
+ <div class="wrap">
+  <a class="logo" href="#home"><i class="fa-solid fa-code"></i>Oshini</a>
+  <button id="menu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+  <nav id="nav">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#projects">Projects</a>
+   <a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+#home.show{display:flex;align-items:center;position:relative;padding:40px 0 64px;min-height:calc(100vh - 76px);background:#fff}
+#home>.wrap{width:100%;position:relative}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:stretch}
+.hero h1{font-size:clamp(40px,5.6vw,64px);line-height:1.08;letter-spacing:-.03em;margin:26px 0 26px;font-weight:800}
+.hero .lead{color:var(--mute);font-size:18px;line-height:1.75;max-width:56ch;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+.hero .btn.dk{background:#0f172a;border-color:#0f172a;color:#fff}
+.soc{display:flex;gap:12px}
+.lab{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--faint);margin:0 0 16px;text-transform:uppercase}
+.photo{position:relative;justify-self:end;width:100%;max-width:420px;min-height:480px;border-radius:18px;overflow:hidden;background:#f1f5f9;box-shadow:0 24px 50px -24px rgba(15,23,42,.35)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:40px}.photo{order:-1;justify-self:center;max-width:320px;min-height:0;aspect-ratio:3/4}}
+</style>
+<section id="home" class="page">
+ <div class="wrap hero">
+  <div>
+   <span class="pill"><span class="dot"></span>Software Engineering Undergraduate</span>
+   <h1>Hi, I'm Oshini.<br><span class="g">Aspiring Software Engineer</span> &amp; Full-Stack Developer.</h1>
+   <p class="lead">I'm a BSc (Hons) in Information Technology undergraduate at SLIIT, specializing in Software Engineering. I'm passionate about web and mobile application development and seeking an internship to grow my skills and contribute to real-world projects.</p>
+   <div class="cta">
+    <a class="btn dk" href="#projects">View My Work <i class="fa-solid fa-arrow-right"></i></a>
+    <a class="btn" href="Oshini_Bandara_CV.pdf" target="_blank" rel="noopener">Download CV <i class="fa-regular fa-file-lines"></i></a>
+   </div>
+   <div class="soc">
+    <a class="ico" href="https://github.com/IT24101521" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a class="ico" href="https://www.linkedin.com/in/oshini-bandara-19b3351bb" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a class="ico" href="mailto:gayanjaleeoshini@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+   </div>
+  </div>
+  <div class="photo">
+   <img src="oshini.jpg" alt="Portrait of Oshini Bandara">
+  </div>
+ </div>
+</section>
+
+<style>
+#about{background:var(--alt);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
+.eye{font:600 12px/1 Inter,sans-serif;color:var(--ind);letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-size:24px;margin:10px 0 16px;letter-spacing:-.01em}
+.card p{color:var(--mute);margin:0 0 14px}
+.card p strong{color:var(--ink)}
+.one{display:block}
+.strengths .trait{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.trait{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:22px}
+.trait div{display:flex;gap:10px;align-items:center;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:500;font-size:15px}
+.trait i{color:var(--ind)}
+.cert{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--alt)}
+.cert i{width:40px;height:40px;flex:none;border-radius:10px;background:var(--tint);color:var(--ind);display:grid;place-items:center}
+.cert b{display:block}
+.cert span{color:var(--mute);font-size:14px}
+.sub{display:flex;align-items:center;gap:12px;font-size:24px;margin:72px 0 26px;letter-spacing:-.01em}
+.sub i{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--ind);display:grid;place-items:center;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.comp h4{display:flex;align-items:center;gap:12px;font-size:18px;margin:0 0 18px}
+.comp h4 i{color:var(--ind);font-size:20px}
+.comp .tag{font-size:13.5px;background:var(--alt)}
+.comp .tag i{font-size:17px}
+.comp .tag i.devicon-github-original{color:var(--ink)}
+.tl{display:grid;gap:20px}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px}
+.it>.logo2{width:56px;height:56px;object-fit:contain;border-radius:14px;background:#fff;border:1px solid var(--line);padding:6px}
+.it>i{width:56px;height:56px;border-radius:14px;background:var(--tint);color:var(--ind);display:grid;place-items:center;font-size:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.meta .when{font-weight:600;color:var(--ind)}
+.meta .kind{color:var(--faint)}
+.it h4{font-size:19px;margin:6px 0 2px}
+.it .org{color:var(--mute);margin:0}
+.it ul{list-style:none;padding:0;margin:14px 0 0;color:var(--mute)}
+.it li{padding-left:22px;position:relative;margin-bottom:6px}
+.it li::before{content:"→";position:absolute;left:0;color:var(--ind)}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+@media(max-width:520px){.card{padding:24px}.it{grid-template-columns:1fr;gap:12px}}
+</style>
+<section id="about" class="page">
+ <div class="wrap">
+  <div class="head">
+   <span class="pill">About Me</span>
+   <h2>My <span class="g">Journey &amp; Background</span></h2>
+   <p>Building full-stack web and mobile applications.</p>
+  </div>
+
+  <div class="one">
+   <div class="card">
+    <span class="eye">Background</span>
+    <h3>Who I Am</h3>
+    <p>I am <strong>E.M. Gayanjalee Oshini Bandara</strong>, a motivated Software Engineering undergraduate at the <strong>Sri Lanka Institute of Information Technology (SLIIT)</strong>, with hands-on experience designing and building <strong>full-stack web and mobile applications</strong>.</p>
+    <p>I work with Java, Spring Boot, JavaScript, React, Node.js, C#/.NET and Flutter, with practical exposure to REST APIs, relational and document databases, and team-based development.</p>
+    <p>My customer service experience at Dialog Axiata PLC gave me a customer-focused mindset. I'm now seeking a <strong>Software Engineering internship</strong> to apply my academic knowledge in a professional environment and contribute to real-world products.</p>
+   </div>
+  </div>
+
+  <h3 class="sub"><i class="fa-solid fa-layer-group"></i>Technical Skills</h3>
+  <div class="three" id="comp"></div>
+
+  <h3 class="sub"><i class="fa-solid fa-briefcase"></i>Work Experience</h3>
+  <div class="tl">
+   <div class="card it">
+    <img class="logo2" src="dialog.png" alt="Dialog Axiata logo">
+    <div>
+     <div class="meta"><span class="when">2023 · 5 months</span></div>
+     <h4>Customer Service Officer</h4>
+     <p class="org">Dialog Axiata PLC</p>
+     <ul>
+      <li>Assisted customers with inquiries and service requests while maintaining professional service standards.</li>
+      <li>Developed strong communication, problem-solving and time-management skills in a fast-paced work environment.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+
+  <h3 class="sub"><i class="fa-solid fa-graduation-cap"></i>Academic Background</h3>
+  <div class="tl" id="edu"></div>
+
+  <h3 class="sub"><i class="fa-solid fa-star"></i>Strengths &amp; Certification</h3>
+   <div class="card strengths">
+    <span class="eye">Strengths</span>
+    <div class="trait" style="margin-top:14px">
+     <div><i class="fa-regular fa-comments"></i>Communication</div>
+     <div><i class="fa-solid fa-people-group"></i>Teamwork</div>
+     <div><i class="fa-solid fa-puzzle-piece"></i>Problem-solving</div>
+     <div><i class="fa-regular fa-clock"></i>Time Management</div>
+     <div><i class="fa-solid fa-flag"></i>Leadership</div>
+    </div>
+    <span class="eye">Certification</span>
+    <div class="cert" style="margin-top:12px"><i class="fa-solid fa-certificate"></i><div><b>Python for Beginners</b><span>Centre for Open &amp; Distance Learning (CODL), University of Moratuwa · June 2026</span></div></div>
+   </div>
+ </div>
+</section>
+
+<style>
+.pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:20px}
+.pc{padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:14px}
+.pc:hover{transform:translateY(-4px)}
+.cover2{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e2e8f0}
+.cover2 img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover .cover2 img{transform:scale(1.05)}
+.cover2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.35),transparent 40%)}
+.cover2 small{position:absolute;left:10px;top:10px;z-index:1;font:600 11px/1 Inter,sans-serif;color:#0f172a;background:rgba(255,255,255,.92);padding:5px 9px;border-radius:999px}
+.shot{position:relative;background:linear-gradient(135deg,#eef2ff,#e0f2fe);padding:20px 20px 0;overflow:hidden}
+.shot small{position:absolute;right:14px;top:10px;z-index:2;font:600 11px/1 Inter,sans-serif;color:#4f46e5;background:#fff;border:1px solid #e0e7ff;padding:5px 9px;border-radius:999px}
+.win{background:#fff;border-radius:10px 10px 0 0;box-shadow:0 -2px 24px -8px rgba(15,23,42,.25);overflow:hidden;font:500 8px/1.3 Inter,sans-serif;color:#0f172a;height:230px;margin-top:10px;transition:transform .35s}
+.pc:hover .win{transform:translateY(-6px)}
+.bar{display:flex;gap:4px;align-items:center;padding:6px 8px;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+.bar i{width:6px;height:6px;border-radius:50%;background:#cbd5e1;font-style:normal}
+.bar u{flex:1;margin-left:8px;height:10px;border-radius:5px;background:#fff;text-decoration:none;font-size:6.5px;color:#94a3b8;padding:0 6px;line-height:10px;overflow:hidden;white-space:nowrap}
+.app{display:flex;height:calc(100% - 23px)}
+.side{width:22%;padding:8px 6px;color:#fff;display:flex;flex-direction:column;gap:5px}
+.side b{font-size:9px;margin-bottom:4px}
+.side span{padding:3px 5px;border-radius:4px;opacity:.75}
+.side span.on{background:rgba(255,255,255,.2);opacity:1}
+.main{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:#f8fafc;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:10px}
+.chipb{padding:3px 7px;border-radius:4px;color:#fff;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:5px 6px}
+.kpi em{display:block;font-style:normal;color:#64748b}
+.kpi strong{font-size:12px}
+.tbl{background:#fff;border:1px solid #e2e8f0;border-radius:5px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1.6fr 1fr .9fr;gap:4px;padding:4px 6px;border-top:1px solid #f1f5f9;align-items:center}
+.tr:first-child{border:0;background:#f8fafc;color:#64748b;font-weight:600}
+.pt{padding:1px 5px;border-radius:8px;font-weight:600;justify-self:start}
+.meter{height:4px;border-radius:2px;background:#e2e8f0;overflow:hidden}.meter i{display:block;height:100%}
+.srch{display:flex;gap:4px}.srch u{flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:4px 6px;text-decoration:none;color:#94a3b8}
+.flt{display:flex;gap:4px;flex-wrap:wrap}.flt span{border:1px solid #e2e8f0;background:#fff;border-radius:8px;padding:2px 6px}.flt span.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.it2{background:#fff;border:1px solid #e2e8f0;border-radius:5px;overflow:hidden}
+.it2 .im{height:30px}.it2 div{padding:4px 5px}.it2 em{font-style:normal;color:#64748b;display:block}
+.crs{background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:5px 7px;display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center}
+.crs .cd{background:#fef3c7;color:#92400e;font-weight:700;padding:4px;border-radius:4px}
+.crs em{font-style:normal;color:#64748b;display:block}
+a.pc{color:inherit}
+.pb .gh{margin-top:14px;color:var(--ind);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.note2{text-align:center;color:var(--faint);font-size:13px;margin:18px 0 0}
+.pb{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.pb h3{font-size:17px;margin:0 0 2px}
+.pb .sub2{color:var(--ind);font-size:13px;font-weight:500;margin:0 0 8px;line-height:1.4}
+.pb ul{color:var(--mute);margin:0 0 12px;padding-left:16px;font-size:14px;line-height:1.5}
+.pb li{margin-bottom:4px}
+.pb .tags{gap:5px;margin-top:auto}
+.pb .tags span{font-size:11.5px;font-weight:500;padding:3px 8px;border-radius:999px;background:var(--tint);color:var(--ind)}
+.more{text-align:center;margin-top:44px}
+</style>
+<section id="projects" class="page">
+ <div class="wrap">
+  <div class="head">
+   <span class="pill">My Work</span>
+   <h2>Featured <span class="g">Projects</span></h2>
+   <p>A selection of the web and mobile applications I've built at university.</p>
+  </div>
+  <div class="pj" id="pj"></div>
+  <p class="note2">Cover images are stock photos from Pexels, not screenshots of the apps.</p>
+  <div class="more"><a class="btn" href="https://github.com/IT24101521" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> See more on GitHub</a></div>
+ </div>
+</section>
+
+<style>
+#contact{background:var(--alt);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
+.clist h3,.avail h3{font-size:22px;margin:10px 0 6px}
+.clist>p{color:var(--mute);margin:0 0 22px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--alt);margin-bottom:12px;transition:border-color .2s,background .2s}
+a.row:hover,.row:hover{border-color:color-mix(in srgb,var(--ind) 45%,var(--line));background:var(--card)}
+.row>i{width:52px;height:52px;border-radius:12px;background:var(--tint);color:var(--ind);display:grid;place-items:center;font-size:20px}
+.row small{display:block;color:var(--faint);font-size:13px;font-weight:500}
+.row b{display:block;font-weight:600;overflow-wrap:anywhere}
+.row .act{color:var(--ind);font-size:15px;font-weight:600;white-space:nowrap}
+.copy{background:none;border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 14px;font:600 14px Inter,sans-serif;color:var(--ind);cursor:pointer}
+.copy:hover{border-color:var(--ind)}
+.avail{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;border:0;display:flex;flex-direction:column;box-shadow:0 20px 40px -20px rgba(79,70,229,.55)}
+.avail .eye{color:rgba(255,255,255,.8)}
+.avail h3{color:#fff}
+.avail>p{color:#94a3b8;margin:0 0 24px}
+.av{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:16px}
+.av li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px}
+.av i{color:#7dd3fc;margin-top:4px}
+.av small{display:block;color:#94a3b8;font-size:13px}
+.av span{color:#fff;font-weight:500}
+.avail .btns{margin-top:20px;display:grid;gap:12px}
+.avail .btn{justify-content:center;background:#fff;color:#4f46e5;border-color:#fff}
+.avail .btn.ln{background:transparent;color:#fff;border-color:#334155}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:44px minmax(0,1fr)}.row>i{width:44px;height:44px}.row .act,.row .copy{grid-column:2;justify-self:start}}
+</style>
+<section id="contact" class="page">
+ <div class="wrap">
+  <div class="head">
+   <span class="pill">Get In Touch</span>
+   <h2>Let's <span class="g">Connect</span></h2>
+   <p>I'm currently open to Software Engineering internship opportunities. Have a question or an opportunity? Feel free to reach out.</p>
+  </div>
+  <div class="cgrid">
+   <div class="card clist">
+    <span class="eye">Contact details</span>
+    <h3>Reach me directly</h3>
+    <p>Feel free to reach me through any of these.</p>
+    <div class="row"><i class="fa-regular fa-envelope"></i><div><small>Email</small><b>gayanjaleeoshini@gmail.com</b></div><button class="copy" id="cp" type="button">Copy</button></div>
+    <a class="row" href="https://www.linkedin.com/in/oshini-bandara-19b3351bb" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i><div><small>LinkedIn</small><b>oshini-bandara-19b3351bb</b></div><span class="act">Connect →</span></a>
+    <a class="row" href="https://github.com/IT24101521" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><div><small>GitHub</small><b>IT24101521</b></div><span class="act">View →</span></a>
+    <div class="row"><i class="fa-solid fa-location-dot"></i><div><small>Location</small><b>Kurunegala, Sri Lanka</b></div></div>
+   </div>
+   <div class="card avail">
+    <span class="eye">Availability</span>
+    <h3>Open to internships</h3>
+    <div class="btns">
+     <a class="btn" href="mailto:gayanjaleeoshini@gmail.com?subject=Internship%20opportunity"><i class="fa-regular fa-envelope"></i> Send me an email</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{padding:56px 0 28px;background:#0f172a;color:#e2e8f0}
+footer .ico{background:transparent;border-color:#334155;color:#cbd5e1}
+footer .ico:hover,footer .ico:focus-visible{border-color:var(--sky);color:var(--sky)}
+footer .ft nav a{color:#94a3b8}
+footer .ft nav a:hover{color:#fff}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+.ft h3{margin:0 0 8px;font-size:20px}
+.ft h4{margin:0 0 14px;font-size:15px}
+.ft p{color:var(--mute);margin:0;max-width:40ch}
+.ft nav{flex-direction:column;gap:8px;position:static;display:flex;background:none;border:0}
+.ft nav a{padding:0}
+.bot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:#94a3b8;font-size:14px;border-top:1px solid #1e293b;margin-top:40px;padding-top:22px}
+.bot a:hover{color:#fff}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><h4>Quick Links</h4><nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></div>
+   <div><h4>Connect</h4><div class="soc">
+    <a class="ico" href="https://github.com/IT24101521" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a class="ico" href="https://www.linkedin.com/in/oshini-bandara-19b3351bb" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a class="ico" href="mailto:gayanjaleeoshini@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+   </div></div>
+  </div>
+  <div class="bot"><span>© <span id="yr"></span> Oshini Bandara. All rights reserved.</span><a href="#" id="totop">Back to top ↑</a></div>
+ </div>
+</footer>
+
+<script>
+{
+const comp=[
+ ["fa-solid fa-code","Languages & Frameworks",[["Java","devicon-java-plain colored"],["JavaScript","devicon-javascript-plain colored"],["C#","devicon-csharp-plain colored"],["HTML","devicon-html5-plain colored"],["CSS","devicon-css3-plain colored"],["Spring Boot","devicon-spring-plain colored"],["React","devicon-react-original colored"],["Node.js","devicon-nodejs-plain colored"],["ASP.NET Core 8","devicon-dotnetcore-plain colored"],["Flutter","devicon-flutter-plain colored"]]],
+ ["fa-solid fa-database","Databases & Tools",[["PostgreSQL","devicon-postgresql-plain colored"],["MongoDB","devicon-mongodb-plain colored"],["MySQL","devicon-mysql-original colored"],["Git","devicon-git-plain colored"],["GitHub","devicon-github-original"],["Maven","devicon-maven-plain colored"],["IntelliJ IDEA","devicon-intellij-plain colored"],["VS Code","devicon-vscode-plain colored"]]],
+ ["fa-solid fa-gears","Practices & Other",[["Responsive Web Design","fa-solid fa-display"],["Mobile App Development","fa-solid fa-mobile-screen-button"],["Team-based Development","fa-solid fa-people-group"],["Microsoft Office","fa-brands fa-microsoft"]]]
+];
+document.getElementById('comp').innerHTML=comp.map(([i,t,l])=>`<div class="card comp"><h4><i class="${i}"></i>${t}</h4><div class="tags">${l.map(([n,i])=>`<span class="tag"><i class="${i}"></i>${n}</span>`).join('')}</div></div>`).join('');
+
+const edu=[
+ ["img:sliit.png","2024 – 2028 (expected)","","BSc (Hons) in Information Technology, Specializing in Software Engineering","Sri Lanka Institute of Information Technology (SLIIT)",["Currently in Year 3, Semester 2","Focus on full-stack web and mobile application development"]],
+ ["fa-solid fa-scroll","Diploma","","Diploma in Information Technology","Microcom Institute",[]],
+ ["fa-solid fa-flask","G.C.E. A/L","Advanced Level","Biology Stream, English Medium","Sir John Kothalawala College, Kurunegala",["3 S passes (Biology stream)","General English: A pass"]],
+ ["fa-solid fa-school","G.C.E. O/L","Ordinary Level","Ordinary Level, English Medium","Sir John Kothalawala College, Kurunegala",["5 A passes, 3 B passes, 1 S pass"]]
+];
+document.getElementById('edu').innerHTML=edu.map(([i,w,k,t,o,l])=>`<div class="card it">${i.startsWith('img:')?`<img class="logo2" src="${i.slice(4)}" alt="SLIIT logo">`:`<i class="${i}"></i>`}<div><div class="meta"><span class="when">${w}</span>${k?`<span class="kind">${k}</span>`:""}</div><h4>${t}</h4><p class="org">${o}</p>${l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`).join('');
+
+const covers={care:'img/carepulse.jpg',site:'img/sitenex.jpg',find:'img/campusfind.jpg',course:'img/coursereg.jpg'};
+const gh='https://github.com/IT24101521';
+const pj=[
+ ["care","Year 3 · Team project","CarePulse","AI-Powered Emergency Healthcare Triage & Operations System",["Developed the patient records and profile management modules for an AI-assisted emergency triage platform.","Delivered with a team: a web admin app and a Flutter mobile app using GPS and camera features."],[".NET 8 (C#)","React","Flutter","PostgreSQL","Gemini API","Docker"],"https://github.com/pamithenuka/CarePulse-AI_SE_049"],
+ ["site","Year 2 · ITP team project","SiteNex","Full-Stack Inventory Web Application",["Managed store inventory, issuing materials and tools with automatic stock tracking and returns."],["Node.js","Express.js","MongoDB","React","Vite","Tailwind CSS"],gh],
+ ["find","Mini-hackathon · Team project","CampusFind","Lost & Found Platform for SLIIT",["Centralized platform for reporting, searching and recovering lost and found items on campus.","Item submission, partial-text search with category and location filters, and claimed/returned status tracking."],["React (Vite)","Tailwind CSS","Node.js","Express.js","MongoDB"],"https://github.com/PSSJ04/-CampusFind-SE-49-"],
+ ["course","Year 1 · OOP assignment","Course Registration System","Student Course Registration Web App",["RESTful app with authentication, course catalog, lecture scheduling and student feedback.","First-come, first-served enrollment queueing, input validation and error handling."],["Java","Spring Boot","Maven"],"https://github.com/It24100221/StudentCourseRegistrationSystem"]
+];
+document.getElementById('pj').innerHTML=pj.map(([k,b,t,s,l,g,u])=>`<a class="card pc" href="${u}" target="_blank" rel="noopener" aria-label="${t} on GitHub"><div class="cover2"><img src="${covers[k]}" alt="" loading="lazy"><small>${b}</small></div><div class="pb"><h3>${t}</h3><p class="sub2">${s}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${g.map(x=>`<span>${x}</span>`).join('')}</div><span class="gh"><i class="fa-brands fa-github"></i> View on GitHub →</span></div></a>`).join('');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const nav=document.getElementById('nav'),hdr=document.getElementById('hdr');
+document.getElementById('menu').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.addEventListener('click',e=>{if(e.target.tagName==='A')nav.classList.remove('open')});
+const links=[...nav.querySelectorAll('a')],pages=[...document.querySelectorAll('.page')],ids=pages.map(p=>p.id);
+const titles={home:'Oshini Bandara',about:'About · Oshini Bandara',projects:'Projects · Oshini Bandara',contact:'Contact · Oshini Bandara'};
+const route=()=>{const h=location.hash.slice(1);const cur=ids.includes(h)?h:'home';
+ pages.forEach(p=>p.classList.toggle('show',p.id===cur));
+ links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.title=titles[cur];scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+const cp=document.getElementById('cp');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gayanjaleeoshini@gmail.com');cp.textContent='Copied!'}catch(e){cp.textContent='Select & copy'}setTimeout(()=>cp.textContent='Copy',2000)});
+document.getElementById('totop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>10),{passive:true});
+
+}
+</script>
+</body>
+</html>
